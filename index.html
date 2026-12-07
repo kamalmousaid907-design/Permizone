@@ -1,0 +1,835 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152d">
+
+<title>Permizone Pro | برنامج محاكاة امتحان السياقة</title>
+
+<meta name="description" content="حمّل Permizone Pro، البرنامج الاحترافي لمحاكاة امتحان رخصة السياقة بالمغرب والمخصص لمدارس تعليم السياقة.">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --bg: #07152d;
+    --bg2: #0b1d39;
+    --card: #102744;
+    --blue: #168cff;
+    --cyan: #36d5f5;
+    --white: #f5f9ff;
+    --muted: #9aadc7;
+    --border: rgba(255,255,255,.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    line-height: 1.9;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
+
+/* NAVBAR */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(7,21,45,.94);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.logo img {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+.nav-links {
+    display: flex;
+    gap: 27px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: var(--cyan);
+}
+
+.nav-button {
+    background: var(--blue);
+    padding: 9px 22px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+/* HERO */
+
+.hero {
+    padding: 105px 0 90px;
+    overflow: hidden;
+    position: relative;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: var(--blue);
+    opacity: .12;
+    filter: blur(140px);
+    top: -200px;
+    left: -100px;
+    pointer-events: none;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.tag {
+    display: inline-block;
+    color: var(--cyan);
+    background: rgba(54,213,245,.09);
+    border: 1px solid rgba(54,213,245,.2);
+    padding: 5px 15px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 58px);
+    line-height: 1.4;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--cyan);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 530px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 13px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 24px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-weight: 800;
+    transition: .25s;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: linear-gradient(120deg, #168cff, #20b6ee);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(22,140,255,.25);
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+    color: white;
+}
+
+.btn-outline:hover {
+    background: var(--card);
+}
+
+.hero-image {
+    background: linear-gradient(145deg,#102d50,#07152d);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 15px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.3);
+}
+
+.hero-image img {
+    width: 100%;
+    display: block;
+    border-radius: 13px;
+    object-fit: contain;
+}
+
+/* FEATURES */
+
+section {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 34px;
+    font-weight: 900;
+}
+
+.section-title p {
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.feature {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 28px;
+    transition: .25s;
+}
+
+.feature:hover {
+    transform: translateY(-5px);
+    border-color: var(--blue);
+}
+
+.feature-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    background: rgba(22,140,255,.12);
+    color: var(--cyan);
+    font-size: 25px;
+    border-radius: 13px;
+    margin-bottom: 18px;
+}
+
+.feature h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.feature p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* DOWNLOAD */
+
+.download-section {
+    background: linear-gradient(180deg, transparent, #0b1d39, transparent);
+}
+
+.download-cards {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 22px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.download-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 32px;
+    text-align: center;
+}
+
+.download-card.recommended {
+    border-color: var(--blue);
+}
+
+.download-card h3 {
+    font-size: 24px;
+}
+
+.arch {
+    color: var(--cyan);
+    font-size: 13px;
+    margin: 5px 0 20px;
+}
+
+.download-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.download-card .btn {
+    width: 100%;
+}
+
+/* ACTIVATION */
+
+.steps {
+    max-width: 780px;
+    margin: auto;
+}
+
+.step {
+    display: flex;
+    gap: 20px;
+    padding: 22px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    margin-bottom: 15px;
+}
+
+.step-number {
+    min-width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: var(--blue);
+    border-radius: 50%;
+    font-weight: 900;
+}
+
+.step h3 {
+    font-size: 17px;
+    margin-bottom: 4px;
+}
+
+.step p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* WARNING */
+
+.notice {
+    max-width: 780px;
+    margin: 30px auto 0;
+    padding: 20px;
+    background: rgba(54,213,245,.07);
+    border: 1px solid rgba(54,213,245,.2);
+    border-radius: 12px;
+    color: #c3eaff;
+    font-size: 14px;
+}
+
+/* FAQ */
+
+.faq {
+    max-width: 800px;
+    margin: auto;
+}
+
+details {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 12px;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 800;
+}
+
+details p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 35px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer strong {
+    color: var(--cyan);
+}
+
+@media(max-width:800px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .features {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .nav-links {
+        display: none;
+    }
+}
+
+@media(max-width:550px) {
+    .hero {
+        padding: 65px 0;
+    }
+
+    .features,
+    .download-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .section-title h2 {
+        font-size: 27px;
+    }
+
+    .step {
+        gap: 12px;
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+<div class="container">
+<nav>
+
+<a href="#" class="logo">
+<img src="app_icon.ico" alt="Permizone Pro">
+<div>Permizone <span>Pro</span></div>
+</a>
+
+<div class="nav-links">
+<a href="#features">المميزات</a>
+<a href="#download">التحميل</a>
+<a href="#activation">التفعيل</a>
+<a href="#faq">الأسئلة الشائعة</a>
+</div>
+
+<a href="#download" class="nav-button">تحميل البرنامج</a>
+
+</nav>
+</div>
+</header>
+
+<!-- HERO -->
+
+<div class="hero">
+<div class="container">
+
+<div class="hero-content">
+
+<div>
+
+<span class="tag">برنامج احترافي لمدارس تعليم السياقة</span>
+
+<h1>
+طوّر طريقة تدريب المترشحين مع
+<span>Permizone Pro</span>
+</h1>
+
+<p>
+برنامج احترافي لمحاكاة امتحان رخصة السياقة بالمغرب.
+يساعد مدارس تعليم السياقة على تدريب المترشحين من خلال
+سلاسل أسئلة تفاعلية، مع التصحيح والتبريرات.
+</p>
+
+<div class="hero-buttons">
+<a href="#download" class="btn btn-primary">
+⬇ تحميل البرنامج
+</a>
+
+<a href="#activation" class="btn btn-outline">
+كيفية التثبيت والتفعيل
+</a>
+</div>
+
+</div>
+
+<div class="hero-image">
+<img src="assets/app_preview.png" alt="واجهة برنامج Permizone Pro">
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- FEATURES -->
+
+<section id="features">
+<div class="container">
+
+<div class="section-title">
+<h2>لماذا Permizone Pro؟</h2>
+<p>كل ما تحتاجه لتطوير تجربة التكوين داخل مدرسة تعليم السياقة.</p>
+</div>
+
+<div class="features">
+
+<div class="feature">
+<div class="feature-icon">🚗</div>
+<h3>محاكاة الامتحان</h3>
+<p>تدريب المترشحين من خلال سلاسل أسئلة تحاكي تجربة الامتحان.</p>
+</div>
+
+<div class="feature">
+<div class="feature-icon">📚</div>
+<h3>سلاسل متنوعة</h3>
+<p>تنظيم الأسئلة حسب الفئات والمواضيع لتسهيل عملية التكوين.</p>
+</div>
+
+<div class="feature">
+<div class="feature-icon">✅</div>
+<h3>التصحيح والتبرير</h3>
+<p>عرض الأجوبة الصحيحة والتبريرات لمساعدة المترشحين على التعلم.</p>
+</div>
+
+<div class="feature">
+<div class="feature-icon">💻</div>
+<h3>يعمل بدون إنترنت</h3>
+<p>يمكن استعمال البرنامج محلياً بعد التثبيت والتفعيل، حسب متطلبات التفعيل.</p>
+</div>
+
+<div class="feature">
+<div class="feature-icon">⚡</div>
+<h3>واجهة سهلة</h3>
+<p>تصميم حديث ومنظم لتوفير تجربة استخدام مريحة.</p>
+</div>
+
+<div class="feature">
+<div class="feature-icon">🏫</div>
+<h3>مخصص للمدارس</h3>
+<p>حل عملي لمساعدة مدارس تعليم السياقة على تطوير التكوين.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- DOWNLOAD -->
+
+<section id="download" class="download-section">
+<div class="container">
+
+<div class="section-title">
+<h2>تحميل Permizone Pro</h2>
+<p>اختر النسخة المناسبة لنظام Windows الخاص بك.</p>
+</div>
+
+<div class="download-cards">
+
+<div class="download-card recommended">
+
+<h3>Windows 64-bit</h3>
+<div class="arch">x64 · للأجهزة الحديثة</div>
+
+<p>
+النسخة المناسبة لمعظم الحواسيب التي تعمل بنظام Windows 64-bit.
+</p>
+
+<a href="downloads/PermizonePro_x64_Setup.exe"
+class="btn btn-primary" download>
+⬇ تحميل نسخة 64-bit
+</a>
+
+</div>
+
+<div class="download-card">
+
+<h3>Windows 32-bit</h3>
+<div class="arch">x86 · للأجهزة 32-bit</div>
+
+<p>
+النسخة المخصصة للحواسيب التي تعمل بنظام Windows 32-bit.
+</p>
+
+<a href="downloads/PermizonePro_x86_Setup.exe"
+class="btn btn-outline" download>
+⬇ تحميل نسخة 32-bit
+</a>
+
+</div>
+
+</div>
+
+<div class="notice">
+<strong>ملاحظة:</strong>
+إذا كان حاسوبك يعمل بنظام Windows 64-bit، يمكنك اختيار نسخة 64-bit.
+أما إذا كان يعمل بنظام 32-bit، فيجب تحميل نسخة 32-bit.
+</div>
+
+</div>
+</section>
+
+<!-- ACTIVATION -->
+
+<section id="activation">
+<div class="container">
+
+<div class="section-title">
+<h2>طريقة التثبيت والتفعيل</h2>
+<p>اتبع الخطوات التالية للبدء في استخدام البرنامج.</p>
+</div>
+
+<div class="steps">
+
+<div class="step">
+<div class="step-number">1</div>
+<div>
+<h3>تحميل البرنامج</h3>
+<p>اختر نسخة 32-bit أو 64-bit المناسبة لحاسوبك وحمّل ملف التثبيت.</p>
+</div>
+</div>
+
+<div class="step">
+<div class="step-number">2</div>
+<div>
+<h3>تثبيت البرنامج</h3>
+<p>افتح ملف Permizone Pro Setup واتبع تعليمات التثبيت حتى النهاية.</p>
+</div>
+</div>
+
+<div class="step">
+<div class="step-number">3</div>
+<div>
+<h3>تشغيل البرنامج</h3>
+<p>افتح Permizone Pro من اختصار سطح المكتب أو قائمة Start.</p>
+</div>
+</div>
+
+<div class="step">
+<div class="step-number">4</div>
+<div>
+<h3>إدخال معلومات التفعيل</h3>
+<p>اتبع التعليمات التي تظهر في شاشة التفعيل، وأدخل بيانات الترخيص التي حصلت عليها من إدارة Permizone Pro.</p>
+</div>
+</div>
+
+<div class="step">
+<div class="step-number">5</div>
+<div>
+<h3>بدء الاستخدام</h3>
+<p>بعد نجاح التفعيل، يمكنك الدخول إلى البرنامج والبدء في تدريب المترشحين.</p>
+</div>
+</div>
+
+</div>
+
+<div class="notice">
+<strong>هل تواجه مشكلة في التفعيل؟</strong>
+تواصل مع فريق Permizone Pro للحصول على المساعدة.
+</div>
+
+</div>
+</section>
+
+<!-- FAQ -->
+
+<section id="faq">
+<div class="container">
+
+<div class="section-title">
+<h2>الأسئلة الشائعة</h2>
+<p>إجابات عن بعض الأسئلة المتعلقة بالبرنامج.</p>
+</div>
+
+<div class="faq">
+
+<details>
+<summary>هل يعمل البرنامج بدون إنترنت؟</summary>
+<p>البرنامج مصمم للاستعمال المحلي بعد التثبيت والتفعيل. قد يتطلب التفعيل اتصالاً بالإنترنت حسب نظام الترخيص.</p>
+</details>
+
+<details>
+<summary>ما الفرق بين نسخة 32-bit و64-bit؟</summary>
+<p>الفرق مرتبط بمعمارية Windows. حمّل النسخة المطابقة لنظام التشغيل الموجود على حاسوبك.</p>
+</details>
+
+<details>
+<summary>هل يمكن تثبيت البرنامج على أكثر من حاسوب؟</summary>
+<p>عدد الحواسيب المسموح بها يعتمد على الباقة والترخيص الذي حصلت عليه.</p>
+</details>
+
+<details>
+<summary>ماذا أفعل إذا واجهت مشكلة في التفعيل؟</summary>
+<p>تواصل مع فريق Permizone Pro وقدم معلومات الترخيص ورسالة الخطأ إن وجدت.</p>
+</details>
+
+<details>
+<summary>كيف أحصل على البرنامج؟</summary>
+<p>يمكنك تحميل النسخة المناسبة من قسم التحميل في هذه الصفحة.</p>
+</details>
+
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+<div class="container">
+
+<div class="logo" style="justify-content:center;margin-bottom:10px">
+Permizone <span>Pro</span>
+</div>
+
+<p>برنامج احترافي لمحاكاة امتحان رخصة السياقة بالمغرب.</p>
+
+<p style="margin-top:15px">
+© <span id="year"></span> MACode, Inc. جميع الحقوق محفوظة.
+</p>
+
+</div>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+new Date().getFullYear();
+</script>
+
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a
+    href="https://wa.me/212671300969"
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="تواصل معنا عبر واتساب"
+    title="تواصل معنا عبر واتساب"
+>
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 .5A15.5 15.5 0 0 0 2.6 23.8L.5 31.5l7.9-2.1A15.5 15.5 0 1 0 16 .5zm0 28.3a12.8 12.8 0 0 1-6.5-1.8l-.5-.3-4.7 1.2 1.3-4.6-.3-.5A12.8 12.8 0 1 1 16 28.8zm7-9.6c-.4-.2-2.3-1.1-2.7-1.2-.4-.1-.6-.2-.9.2-.3.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1a10.5 10.5 0 0 1-3.1-1.9 11.7 11.7 0 0 1-2.1-2.6c-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.7-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.2s1.3 3.7 1.5 3.9c.2.3 2.6 4 6.2 5.6.9.4 1.6.7 2.2.8.9.3 1.7.2 2.3.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.6.2-1.8-.1-.2-.4-.3-.8-.5z"/>
+    </svg>
+    <span>تواصل معنا</span>
+</a>
+
+<style>
+.whatsapp-float {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 9999;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 19px;
+    border-radius: 999px;
+    background: #25D366;
+    color: #fff;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.5;
+    text-decoration: none;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, .28);
+    transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.whatsapp-float svg {
+    width: 29px;
+    height: 29px;
+    flex: 0 0 29px;
+    fill: currentColor;
+}
+.whatsapp-float:hover {
+    background: #1ebe5d;
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 9px 26px rgba(0, 0, 0, .32);
+}
+.whatsapp-float:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+}
+@media (max-width: 550px) {
+    .whatsapp-float {
+        right: 16px;
+        bottom: 16px;
+        width: 54px;
+        height: 54px;
+        padding: 0;
+        gap: 0;
+    }
+    .whatsapp-float span {
+        display: none;
+    }
+    .whatsapp-float svg {
+        width: 30px;
+        height: 30px;
+    }
+}
+</style>
+
+</body>
+</html>
